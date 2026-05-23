@@ -61,6 +61,16 @@ Create the database once on your PostgreSQL server:
 CREATE DATABASE todoapp;
 ```
 
+You can use docker to spin up a DB really easy:
+```bash
+docker run -d --name postgres \
+  -e POSTGRES_DB=todo_db \
+  -e POSTGRES_USER=demo \
+  -e POSTGRES_PASSWORD=demo \
+  -p 5432:5432 \
+  postgres:16
+```
+
 ## Setup
 
 ### 1. Configure environment
@@ -74,8 +84,8 @@ SECRET_KEY=<at-least-32-random-characters>
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=60
 
-DATABASE_URL=postgresql+asyncpg://user:password@host:5432/todoapp
-ALEMBIC_DATABASE_URL=postgresql+psycopg2://user:password@host:5432/todoapp
+DATABASE_URL=postgresql+asyncpg://user:password@host:5432/todo_db
+ALEMBIC_DATABASE_URL=postgresql+psycopg2://user:password@host:5432/todo_db
 ```
 
 `SERVER_ID` is returned as the `X-Server-ID` header on every response. Two database URLs are needed because FastAPI uses the async `asyncpg` driver while Alembic's migration runner is synchronous and uses `psycopg2`.
